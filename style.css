@@ -1,0 +1,163 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/*mặc định ẩn*/
+.hidden {
+    display: none;
+}
+
+/*header + navigation*/
+header {
+    background: #333;
+    color: white;
+    padding: 1em 0;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none; /*loại bỏ dấu chấm list*/
+    padding: 0;
+    margin: 0;
+    display: flex; /*menu ngang*/
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px; 
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/*main*/
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/*control*/
+.controls {
+    display: flex;
+    gap: 10px; 
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+/*list với màn hình rộng: 3 cột) [20] */
+#product-list {
+    display: flex;
+    flex-wrap: wrap; /*cho phép xuống hàng*/
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-item {
+    flex: 1 1 30%; /*30% chiều ngang*/
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+    background: #fff;
+    min-width: 250px; 
+}
+
+.product-item img {
+    max-width: 100%; /*responsive*/
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.product-name {
+    color: #007bff;
+}
+
+.product-price {
+    font-weight: bold;
+    color: #dc3545;
+}
+
+/*Thêm Sản phẩm*/
+#addProductForm {
+    max-width: 400px;
+    margin: 20px auto; /*căn giữa*/
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#addProductForm label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#addProductForm input[type="text"],
+#addProductForm input[type="number"],
+#addProductForm textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px; /*thêm margin-bottom cho input*/
+    box-sizing: border-box;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+#addProductForm button[type="submit"] {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+#addProductForm button[type="submit"]:hover {
+    background-color: #1e7e34; /*làm màu*/
+}
+
+/*footer*/
+footer {
+    background: #333;
+    color: #999;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.9em;
+    margin-top: 30px;
+}
+
+/*Media Queries cho Responsive Design (Mobile: dưới 600px)*/
+@media (max-width: 600px) {
+    
+    /*Chuyển menu thành dọc*/
+    nav ul {
+        flex-direction: column; 
+    }
+    nav ul li {
+        margin: 5px 0; /*Khoảng cách giữa các mục menu dọc*/
+    }
+    
+    /*Chuyển danh sách sản phẩm thành 1 cột*/
+    #product-list {
+        flex-direction: column; 
+    }
+    .product-item {
+        flex: 1 1 100%; /*Chiếm toàn bộ chiều rộng*/
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
