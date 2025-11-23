@@ -3,90 +3,74 @@ import React from 'react';
 function AddUser({ onAdd }) {
   const [adding, setAdding] = React.useState(false); 
   const [user, setUser] = React.useState({
-    name: "", username: "", email: "",
-    address: { street: "", suite: "", city: "" },
-    phone: "", website: ""
+    name: "", email: "", phone: "" // Yêu cầu đề bài: Name, Email, Phone
   });
 
   const handleChange = (e) => {
     const { id, value } = e.target;
-
-    if (["street", "suite", "city"].includes(id)) {
-      setUser(prevUser => ({
-        ...prevUser, 
-        address: {
-          ...prevUser.address, 
-          [id]: value 
-        }
-      }));
-    } else {
-      setUser(prevUser => ({
-        ...prevUser,
-        [id]: value
-      }));
-    }
+    setUser(prev => ({ ...prev, [id]: value }));
   };
 
-  const handleAdd = () => {
-    if (user.name === "" || user.username === "") {
-      alert("Vui lòng nhập Name và Username!"); 
+  // Sử dụng Async/Await cho thao tác POST 
+  const handleAdd = async () => {
+    if (!user.name || !user.email) {
+      alert("Vui lòng nhập Name và Email!"); 
       return;
     }
-    
-    onAdd(user); 
-    
-    setUser({ 
-        name: "", username: "", email: "", 
-        address: { street: "", suite: "", city: "" }, 
-        phone: "", website: "" 
-    });
-    setAdding(false); 
+
+    try {
+      // 1. Gọi API POST
+      const response = await fetch("https://jsonplaceholder.typicode.com/users", {
+        method: "POST",
+        body: JSON.stringify(user),
+        headers: {
+          "Content-type": "application/json; charset=UTF-8"
+        }
+      });
+
+      // 2. Kiểm tra lỗi 
+      if (!response.ok) throw new Error("Lỗi khi thêm người dùng");
+
+      // 3. Lấy dữ liệu trả về (có ID mới) 
+      const data = await response.json();
+      
+      // 4. Cập nhật UI (truyền lên cha)
+      onAdd(data); 
+      alert("Thêm thành công! (ID giả lập: " + data.id + ")");
+
+      // Reset form
+      setUser({ name: "", email: "", phone: "" });
+      setAdding(false);
+
+    } catch (error) {
+      console.error("Error:", error); 
+      alert("Có lỗi xảy ra: " + error.message);
+    }
   };
 
   return (
     <div className="add-user">
-      <button onClick={() => setAdding(true)}>Thêm</button>
+      <button onClick={() => setAdding(true)}>Thêm người dùng mới</button>
       
       {adding && (
         <div className="modal-overlay">
           <div className="modal-content">
             <h4>Thêm người dùng</h4>
             
-            <label htmlFor="name"> Name: 
-              <input 
-                id="name" 
-                type="text"
-                value={user.name} 
-                onChange={handleChange}
-              />
+            <label> Name: 
+              <input id="name" type="text" value={user.name} onChange={handleChange} />
             </label>
-            <label htmlFor="username"> Username: 
-              <input 
-                id="username" 
-                type="text"
-                value={user.username} 
-                onChange={handleChange}
-              />
+            <label> Email: 
+              <input id="email" type="text" value={user.email} onChange={handleChange} />
             </label>
-            <label htmlFor="email"> Email: 
-              <input 
-                id="email" 
-                type="text"
-                value={user.email} 
-                onChange={handleChange}
-              />
-            </label>
-            <label htmlFor="city"> City: 
-              <input 
-                id="city" 
-                type="text"
-                value={user.address.city} 
-                onChange={handleChange}
-              />
+            <label> Phone: 
+              <input id="phone" type="text" value={user.phone} onChange={handleChange} />
             </label>
             
-            <button onClick={handleAdd}>Lưu</button>
-            <button onClick={() => setAdding(false)}>Hủy</button>
+            <div style={{marginTop: '10px'}}>
+                <button onClick={handleAdd}>Lưu (POST)</button>
+                <button onClick={() => setAdding(false)} style={{marginLeft: '5px'}}>Hủy</button>
+            </div>
           </div>
         </div>
       )}

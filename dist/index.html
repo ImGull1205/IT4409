@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Cửa hàng Đồ Công nghệ Web</title>
+    <!--link file CSS-->
+  <link rel="stylesheet" crossorigin href="/assets/index-B0LdxYQl.css">
+</head>
+<body>
+
+    <!--thẻ header semantic-->
+    <header>
+        <h1>CỬA HÀNG ĐỒ CÔNG NGHỆ</h1>
+        <!-- thẻ nav semantic-->
+        <nav>
+            <ul>
+                <li><a href="#">Trang Chủ</a></li>
+                <li><a href="#">Sản Phẩm</a></li>
+                <li><a href="#">Liên Hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!--thẻ main semantic-->
+    <main>
+        
+        <!--Các thẻ section semantic-->
+        <section class="intro">
+            <h2>Chào mừng đến với cửa hàng!</h2>
+            <p>Nơi cung cấp các thiết bị công nghệ tiên tiến nhất với giá cả phải chăng.</p>
+        </section>
+
+        <!--Filter sản phẩm-->
+        <section class="controls">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm theo tên...">
+            <button id="searchBtn">Tìm</button>
+            <button id="addProductBtn">Thêm sản phẩm</button>
+        </section>
+
+        <!--Form thêm sản phẩm (mặc định ẩn)-->
+        <form id="addProductForm" class="hidden">
+            <h3>Thêm sản phẩm mới</h3>
+            <label for="newName">Tên sản phẩm (Bắt buộc):</label>
+            <input type="text" id="newName" required>
+            
+            <label for="newPrice">Giá (Bắt buộc, > 0):</label>
+            <input type="number" id="newPrice" required min="1">
+            
+            <label for="newDesc">Mô tả:</label>
+            <textarea id="newDesc" rows="3"></textarea>
+            
+            <p id="errorMsg" style="color:red;"></p> <!--thông báo lỗi-->
+            
+            <button type="submit">Thêm</button>
+            <button type="button" id="cancelBtn">Hủy</button> <!--nút hủy-->
+        </form>
+
+        <section id="product-list">
+            <h2>Sản phẩm nổi bật</h2>
+            <!--thẻ semantic <article> và class="product-item"-->
+            <!--Hàng mẫu 1-->
+            <article class="product-item">
+                <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:358:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/t/e/text_d_i_7_41.png" alt="Laptop A">
+                <h3 class="product-name">Laptop Gaming XYZ</h3>
+                <p class="product-desc">Hiệu năng mạnh mẽ cho game thủ chuyên nghiệp.</p>
+                <p class="product-price">Giá: 25,000,000₫</p>
+            </article>
+
+            <!--Hàng mẫu 2-->
+            <article class="product-item">
+                <img src="https://cdn2.cellphones.com.vn/insecure/rs:fill:358:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-15-ultra.png" alt="Điện thoại B">
+                <h3 class="product-name">Điện Thoại Thông Minh Pro</h3>
+                <p class="product-desc">Màn hình siêu nét, camera đỉnh cao.</p>
+                <p class="product-price">Giá: 15,500,000₫</p>
+            </article>
+
+            <!--Hàng mẫu 3-->
+            <article class="product-item">
+                <img src="https://songlongmedia.com/media/product/4276_bose_quietcomfort_ultra_earbuds_like_new_black_songlongmedia.jpg" alt="Tai nghe C">
+                <h3 class="product-name">Tai Nghe Không Dây Ultra</h3>
+                <p class="product-desc">Âm thanh sống động, pin dùng lâu.</p>
+                <p class="product-price">Giá: 3,200,000₫</p>
+            </article>
+
+        </section> 
+
+    </main>
+
+    <!--thẻ footer semantic-->
+    <footer>
+        <p>&copy; 2024 Cửa hàng Đồ Công nghệ Web. Địa chỉ: Hà Nội.</p>
+    </footer>
+
+    <!--file jS cuối body vào DOM sau khi tải HTML-->
+    <script src="script.js"></script>
+</body>
+</html>
