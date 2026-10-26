@@ -7,10 +7,11 @@ import ResultTable from './ResultTable.jsx';
 function App() {
   const [kw, setKeyword] = React.useState(""); 
   const [newUser, setNewUser] = React.useState(null); 
+  const handleAdded = React.useCallback(() => setNewUser(null), []);
 
   return (
     <div className="container">
-      <h1>Quản lý người dùng</h1>
+      <h1>Quản lý sinh viên</h1>
 
       <SearchForm onChangeValue={setKeyword} />
 
@@ -19,7 +20,7 @@ function App() {
       <ResultTable
         keyword={kw} 
         user={newUser} 
-        onAdded={() => setNewUser(null)} 
+        onAdded={handleAdded} 
       />
     </div>
   );
